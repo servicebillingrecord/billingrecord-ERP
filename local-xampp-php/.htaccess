@@ -1,0 +1,27 @@
+# BILLINGRECORD XAMPP Apache Configuration & Security Rules
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Set UTF-8 Default Encoding
+AddDefaultCharset UTF-8
+
+# Protect Sensitive Log & Config Files
+<FilesMatch "^\.env|app_errors\.log|\.git">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Enable URL Rewriting (optional if clean URLs are used)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

@@ -1,0 +1,6 @@
+{
+  "name": "BillingRecord — POS Software Company Management Platform",
+  "description": "Complete internal management platform for POS software developer company — managing leads, customers, businesses, software plans, subscriptions, renewals, invoices, payments, support tickets, employees, teams, expenses, revenue, and reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

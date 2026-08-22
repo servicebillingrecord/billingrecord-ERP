@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #FAFAFA;
+  --text-primary: #171717;
+  --text-secondary: #4D4D4D;
+  --text-tertiary: #737373;
+  --accent: #0072F5;
+  --accent-hover: #005BB5;
+  --border-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --border-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  --border-shadow-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #0072F5;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Shadow-as-Border helper classes per design.md */
+.shadow-border {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-border-hover:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.shadow-border-interactive {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.shadow-border-interactive:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.shadow-border-interactive:focus-within,
+.shadow-border-interactive:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0072F5;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0072F5;
+}
+
+/* Tight display tracking */
+.tracking-tight-display {
+  letter-spacing: -0.03em;
+}
+
+.tracking-tight-headline {
+  letter-spacing: -0.02em;
+}
+
+/* Hide scrollbars for clean UI */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    
+    .print-only {
+      display: block !important;
+    }
+    
+    body {
+      background: white !important;
+      color: black !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    main {
+      display: block !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    #invoice-print-area {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      height: auto !important;
+    }
+
+    @page {
+      margin: 10mm;
+    }
+  }
+}
+
